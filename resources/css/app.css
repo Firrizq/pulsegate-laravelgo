@@ -10,5 +10,62 @@
     --font-sans:
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+    color-scheme: dark;
+    --pg-scrollbar-track: #0d1017;
+    --pg-scrollbar-thumb: #2b3244;
+    scrollbar-color: var(--pg-scrollbar-thumb) var(--pg-scrollbar-track);
+    accent-color: #a7f3d0;
+}
+
+@supports not (scrollbar-color: auto) {
+    .pg-scroll {
+        scrollbar-width: auto;
+    }
+
+    .pg-scroll::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    .pg-scroll::-webkit-scrollbar-track {
+        background: var(--pg-scrollbar-track);
+    }
+
+    .pg-scroll::-webkit-scrollbar-thumb {
+        background: var(--pg-scrollbar-thumb);
+        border-radius: 9999px;
+    }
+}
+
+dialog.pg-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog.pg-dialog::backdrop {
+    background: rgba(5, 7, 12, 0.72);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.pg-table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    max-block-size: min(560px, 65vh);
+    container-type: inline-size;
+}
+
+.pg-table-wrapper table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.pg-table-wrapper thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
 }

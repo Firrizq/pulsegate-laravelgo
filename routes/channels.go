@@ -6,7 +6,7 @@ import (
 )
 
 func Channels(channel *routing.Channels) {
-	channel.Private("example-channel", func(r *web.Request) (bool, error) {
+	channel.Private("pulsegate.dashboard", func(r *web.Request) (bool, error) {
 		return true, nil
 	})
 }

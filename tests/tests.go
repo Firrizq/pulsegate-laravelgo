@@ -1,11 +1,14 @@
 package tests
 
 import (
+	"context"
 	"testing"
+	"time"
 
 	"go.laravel.com/laraveltest"
 
 	"app/bootstrap"
+	"app/services"
 )
 
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
@@ -29,5 +32,13 @@ func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
 		laraveltest.RefreshDatabase,
 	}, with...)
 
-	return laraveltest.New(t, bootstrap.Options(), with...)
+	client := laraveltest.New(t, bootstrap.Options(), with...)
+
+	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = services.From(client.Context()).Gateway.Shutdown(ctx)
+	})
+
+	return client
 }
